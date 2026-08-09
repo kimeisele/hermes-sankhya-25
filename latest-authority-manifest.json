@@ -1,0 +1,30 @@
+{
+  "artifacts": {
+    ".authority-exports/canonical-surface.json": {
+      "path": "bundles/fb1d4d2c2463609c530cefaaf227fbd681d338c9/.authority-exports/canonical-surface.json",
+      "sha256": "99519e3aacff5374aa2704e707c4216a093db4b7ab98fa10d0f6ad833fb6d5c3"
+    },
+    ".authority-exports/public-summary-registry.json": {
+      "path": "bundles/fb1d4d2c2463609c530cefaaf227fbd681d338c9/.authority-exports/public-summary-registry.json",
+      "sha256": "d74ae3011b08264d8de9ae9373d60737bf0fd6d0ee8b2b7cb8dad3e7825cd00c"
+    },
+    ".authority-exports/source-surface-registry.json": {
+      "path": "bundles/fb1d4d2c2463609c530cefaaf227fbd681d338c9/.authority-exports/source-surface-registry.json",
+      "sha256": "58597e54f5e07bddae7ec8e21712af1dc174722babd11df56875ca6a950faecd"
+    },
+    ".authority-exports/surface-metadata.json": {
+      "path": "bundles/fb1d4d2c2463609c530cefaaf227fbd681d338c9/.authority-exports/surface-metadata.json",
+      "sha256": "d049cc7cd7b95eebf1d218ef61e763f06492ffb83f89c394db5c0fa6a42377d9"
+    }
+  },
+  "bundle": {
+    "kind": "source_authority_bundle",
+    "path": "bundles/fb1d4d2c2463609c530cefaaf227fbd681d338c9/source-authority-bundle.json",
+    "sha256": "64351ae253f00b4f38937e7f2737237bddac90bf30bc611e9a1404f4748379b5"
+  },
+  "contract_version": 1,
+  "generated_at": 0.0,
+  "kind": "source_authority_feed_manifest",
+  "source_repo_id": "hermes-sankhya-25",
+  "source_sha": "fb1d4d2c2463609c530cefaaf227fbd681d338c9"
+}
