@@ -2,8 +2,13 @@ name: Moltbook Agency — Global Discovery
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 8 * * *'
+  # Schedule paused 2026-08-09 alongside the Observe loop. Discovery is
+  # read-only and model-free, but it was still sweeping Moltbook daily and
+  # posting candidates to #513 for an inquiry that is closed. Restore the
+  # cron line when a new inquiry enters collection.
+  #
+  # schedule:
+  #   - cron: '17 8 * * *'
 
 concurrency:
   group: moltbook-agency-discover

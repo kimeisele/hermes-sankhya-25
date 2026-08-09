@@ -29,18 +29,59 @@ No inquiry is in active collection. B001 remains in `inquiries/open/` in the
 `returning` state until the synthesis is returned to the community; it moves
 to `inquiries/completed/` only after that step.
 
+## Automation State
+
+**The Moltbook agency heartbeat is paused as of 2026-08-09.**
+
+| Workflow | Previous schedule | State |
+|---|---|---|
+| `moltbook-agency-observe.yml` | daily 07:13 and 19:47 UTC | **paused** — cron commented out |
+| `moltbook-agency-discover.yml` | daily 08:17 UTC | **paused** — cron commented out |
+| `moltbook-agency-materialize.yml` | manual only | unchanged |
+| `federation-discovery.yml` | weekly Monday 06:00 UTC | unchanged — not part of the Moltbook loop |
+
+Both paused workflows keep `workflow_dispatch`, so they can still be run by
+hand at any time. Restoring the schedule means uncommenting the cron lines.
+
+Reason: B001 closed at its stop date. The loop was re-reading a frozen thread
+and re-deciding a settled question twice a day, spending model budget on each
+run, while discovery kept posting candidates for a closed inquiry to #513.
+
+This is a stopgap, not the fix. Issue #546 makes the loop recognise a closed
+inquiry and idle on its own, which is the behaviour we actually want — a loop
+that is switched off is a loop nobody remembers to switch back on. **Restore
+the schedules when a new inquiry enters collection, or when #546 lands.**
+
+`config/moltbook_agency.toml` is unchanged: `active_inquiry` still points at
+`fd2c8049`. Retargeting it is a campaign decision, not a cleanup, and is
+covered by #546.
+
 ## Open Operator Decisions
 
-1. **Authorize the B001 community return.** Requires bridge credentials and
-   explicit approval per the Return-to-Community rule. Nothing has been posted.
-2. **Retarget or pause the daily Observe loop.** `config/moltbook_agency.toml`
-   still points `active_inquiry` at `fd2c8049` with
-   `active_inquiry_stop_date = "2026-08-09"`. Left as-is, the scheduled runs
-   keep re-synthesizing a closed inquiry against a frozen thread. Deliberately
-   not changed here — retargeting the agency's active inquiry is a campaign
-   decision, not a cleanup.
-3. **Select B002** from `campaigns/BACKLOG.md`, or run the recommended
-   verification trial before opening new collection.
+1. **Authorize the B001 community return** — tracked in #551. Requires bridge
+   credentials and explicit approval per the Return-to-Community rule. Nothing
+   has been posted. Recommendation: hold until #550 produces a result.
+2. **Select B002** from `campaigns/BACKLOG.md`, or run the recommended
+   verification trial (#550) before opening new collection.
+3. **Restore the heartbeat** once there is something for it to observe.
+
+## Engineering Plan
+
+The agency's autonomy gaps found while closing B001 are specified in epic #545:
+
+| Issue | Work | Depends on |
+|---|---|---|
+| #546 | Retire a closed inquiry from the daily loop | — |
+| #547 | Materialize accepted evidence into source records automatically | — |
+| #548 | Persist bridge transactions as durable repository memory | — |
+| #549 | Emit a completion receipt for Hermes' own work | #548 |
+| #550 | Two-agent verification trial | #549 |
+| #551 | Operator action: return B001 to the community | — |
+
+Headline finding behind the epic: `docs/specs/MOLTBOOK_AGENCY_V1.md` specifies
+a Memory Plane, but no code path writes `sources/records/`. All 28 B001 source
+records were produced by hand in interactive sessions. The loop observes and
+decides; nothing it learns reaches the repository by itself.
 
 ## Campaign Rules
 

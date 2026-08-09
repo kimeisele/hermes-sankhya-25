@@ -1,9 +1,15 @@
 name: Moltbook Agency — Observe
 
 on:
-  schedule:
-    - cron: "13 7 * * *"
-    - cron: "47 19 * * *"
+  # Schedule paused 2026-08-09. B001 closed at its stop date, and the loop
+  # was re-reading a frozen thread and re-deciding a settled question twice
+  # a day, spending model budget each time. Restore the two cron lines when
+  # a new inquiry enters collection — see #546 for the proper fix, which
+  # lets the loop recognise a closed inquiry and idle by itself.
+  #
+  # schedule:
+  #   - cron: "13 7 * * *"
+  #   - cron: "47 19 * * *"
   workflow_dispatch:
     inputs:
       shift:
